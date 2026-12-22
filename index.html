@@ -341,6 +341,55 @@ button:not(:disabled):active>svg,button:not(:disabled):active>.motion-glyph,
     transform:none!important;transition:none!important
   }
 }
+
+/* Month calendar and accessible wheel selectors. */
+.calendar-page{padding:44px 0 80px;max-width:990px}
+.calendar-page .feed-title{margin-bottom:20px}
+.cal-heading{display:flex;align-items:center;gap:5px;min-width:0}
+.cal-heading button{font:600 clamp(1.16rem,2.5vw,1.55rem)/1.4 var(--serif);letter-spacing:-.025em;padding:5px 9px;border-radius:8px}
+.cal-heading button:after{content:" ▾";font:500 .65rem var(--sans);vertical-align:middle;color:var(--muted)}
+.cal-nav{display:flex;align-items:center;gap:5px}
+.cal-nav .tool-icon{width:38px;padding:0}
+.cal-nav .sub{font-size:.87rem;white-space:nowrap}
+.cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-weekdays{margin-bottom:8px}
+.cal-weekdays span{font:500 .77rem var(--sans);text-align:center;color:var(--muted);padding:5px}
+.cal-grid .cal-day{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;text-align:left;min-width:0;min-height:83px;border-radius:9px;background:var(--soft);padding:11px 12px;border:1px solid transparent;transition:background .15s,color .15s}
+.cal-day>span:first-child{font-weight:550;font-variant-numeric:tabular-nums}
+.cal-day.cal-outside{opacity:.48;background:transparent}
+.cal-grid .cal-day[aria-pressed=true]{background:color-mix(in srgb,var(--orange) 12%,var(--bg));border-color:var(--accent)}
+.cal-grid .cal-day:is(:hover,:focus-visible){background:var(--hover-surface);color:var(--text);opacity:1}
+.cal-grid .cal-day.cal-today>span:first-child{color:var(--deep);font-weight:700}
+.cal-day small{display:flex;align-items:center;gap:5px;color:var(--muted);font:500 .74rem var(--sans);min-height:1em;white-space:nowrap}
+.cal-day small:before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.cal-day .cal-count-mobile{display:none}
+.cal-day.cal-outside small{visibility:hidden}
+.cal-detail{margin-top:28px}
+.cal-detail h3{font:650 1.06rem var(--sans);margin:0 0 9px}
+.cal-detail .cal-list{border-top:1px solid var(--line)}
+.cal-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.cal-list a small{color:var(--muted);flex:none;font-size:.75rem}
+.cal-list a:is(:hover,:focus-visible){background:var(--hover-surface);color:var(--text)}
+.cal-detail .subtle{padding:13px 0}
+.cal-picker{display:flex;flex-direction:column;gap:12px}
+dialog:has(.cal-picker){width:min(340px,94vw);padding:22px}
+.cal-picker h2{font-size:1.14rem;margin:0}
+.cal-wheel-window{position:relative;margin:2px 0;overflow:hidden;border-radius:10px;border:1px solid var(--line)}
+.cal-wheel-window:before{content:"";position:absolute;inset-inline:6px;top:50%;height:44px;transform:translateY(-50%);border-radius:7px;background:var(--hover-surface);pointer-events:none}
+.cal-wheel{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;outline-offset:-2px}
+.cal-wheel-pad{height:88px;pointer-events:none}
+dialog .cal-wheel .cal-wheel-item{height:44px;width:100%;border:0;border-radius:7px;background:transparent;scroll-snap-align:center;display:grid;place-items:center;color:var(--muted);opacity:.58;font:500 1.05rem var(--sans);padding:0}
+dialog .cal-wheel .cal-wheel-item:is(:hover,:focus-visible,:active){background:transparent;color:var(--text);box-shadow:none}
+dialog .cal-wheel .cal-wheel-item.wheel-near{opacity:.86}
+dialog .cal-wheel .cal-wheel-item.wheel-current{opacity:1;color:var(--text);font-weight:700}
+.cal-wheel-item span{display:inline-block;transition:transform .17s ease}
+.cal-wheel-item.wheel-current span{transform:scale(1.12)}
+.cal-picker .actions{justify-content:flex-end}
+.cal-picker .subtle{margin:0;text-align:center}
+@media(max-width:800px){.calendar-page{padding:28px 0 55px}.cal-grid .cal-day{min-height:65px;padding:8px 9px}.calendar-page .feed-title{margin-bottom:12px}}
+@media(max-width:470px){.calendar-page .feed-title{gap:5px}.cal-heading button{padding:5px 6px}.cal-nav{gap:0}.cal-nav .tool-icon{width:30px;min-width:30px;height:34px}.cal-nav .sub{padding:5px 6px}.cal-weekdays,.cal-grid{gap:3px}.cal-grid .cal-day{min-height:50px;padding:6px 5px;font-size:.87rem}.cal-day small{gap:3px;font-size:.68rem}.cal-day .cal-count-text{display:none}.cal-day .cal-count-mobile{display:inline}.cal-detail{margin-top:20px}}
+@media(max-width:370px){.top nav a{font-size:.73rem;padding-inline:3px}.cal-heading button{font-size:1.07rem}.cal-nav .sub{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.cal-grid .cal-day,.cal-wheel-item span{transition:none}.cal-wheel-item.wheel-current span{transform:none}}
 </style></head><body><header></header><main></main><footer></footer><dialog></dialog><aside id="toast" role="status"></aside><script id="payload" type="application/json">{"notes":[],"subjects":[],"macros":"","images":{}}</script><script>/* KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors. MIT License.
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
@@ -649,7 +698,7 @@ function editShelf(old,fallback=''){
 function bar(page){
  document.documentElement.dataset.theme=state.dark?'night':'light'
  const link=(id,text)=>'<a href="#'+id+'" class="'+(id===page?'active':'')+'">'+text+'</a>'
- $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('index','Index')}${link('reading','Reading')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
+ $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('index','Index')}${link('reading','Reading')}${link('calendar','Calendar')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
  $('footer').innerHTML=`<div class="wrap foot"><span>© LeectureNote</span><a href="#write">Write</a><span id="offline-state" role="status"></span><button id="offline-btn">Save offline</button></div>`;offlineUI()
 }
 function matches(n,q){return q.trim().toLowerCase().split(/\s+/).every(t=>[n.title,n.summary,n.field,n.course,n.chapter,fieldName(n.field),catTitle(categoryOf(n)),n.body].join(' ').toLowerCase().includes(t))}
@@ -1270,6 +1319,67 @@ function listsUI(){
  window.addEventListener('storage',e=>{if(e.key===listKey&&$('#private-lists'))redrawLists();if(e.key===catKey){treeCache=null;if($('.cat-side')&&!dialog.open&&!$('.todo-add input:focus'))route()}})
 }
 
+// Calendar: read-only view of the existing note timestamps, without a new storage format.
+const calMonths=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,i,1))));
+const calMin=1900,calMax=2100,calRowHeight=44;
+let calCursor=null;
+const calSeoul=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Seoul'});
+function calKey(value){const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';const a=calSeoul.formatToParts(d);const part=t=>a.find(v=>v.type===t)?.value||'';return part('year')+'-'+part('month')+'-'+part('day')}
+function calUTC(y,m,d){return new Date(Date.UTC(y,m,d))}
+const calISO=d=>d.toISOString().slice(0,10);
+const calParts=k=>k.split('-').map(Number);
+const calToday=()=>calKey(Date.now());
+const calLong=k=>{const [y,m,d]=calParts(k);return new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(calUTC(y,m-1,d))};
+function calChoose(y,m,d){y=Math.max(calMin,Math.min(calMax,y));m=Math.max(1,Math.min(12,m));d=Math.max(1,Math.min(calUTC(y,m,0).getUTCDate(),d));return calISO(calUTC(y,m-1,d))}
+function calShift(k,amount){const [y,m,d]=calParts(k),a=calUTC(y,m-1+amount,1);if(a.getUTCFullYear()<calMin||a.getUTCFullYear()>calMax)return k;return calChoose(a.getUTCFullYear(),a.getUTCMonth()+1,d)}
+function calDays(k){const [y,m]=calParts(k),first=calUTC(y,m-1,1),start=1-first.getUTCDay(),size=Math.ceil((first.getUTCDay()+calUTC(y,m,0).getUTCDate())/7)*7;return Array.from({length:size},(_,i)=>calUTC(y,m-1,start+i))}
+function calNotes(){const rows=new Map();for(const n of all()){const key=calKey(n.updated);if(!key)continue;if(!rows.has(key))rows.set(key,[]);rows.get(key).push(n)}for(const list of rows.values())list.sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));return rows}
+const calArrow=(direction)=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(direction==='prev'?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';
+function calendarPage(){
+ if(!calCursor)calCursor=calToday();
+ const [y,m,d]=calParts(calCursor),today=calToday(),rows=calNotes(),selected=rows.get(calCursor)||[];
+ const days=calDays(calCursor).map(dt=>{
+  const key=calISO(dt),count=rows.get(key)?.length||0,outside=dt.getUTCMonth()!==m-1,chosen=key===calCursor,now=key===today;
+  const label=calLong(key)+(count?' · '+count+(count===1?' note updated':' notes updated'):'');
+  return '<button type="button" class="cal-day'+(outside?' cal-outside':'')+(now?' cal-today':'')+'" data-cal-day="'+key+'" aria-label="'+esc(label)+'" aria-pressed="'+chosen+'" '+(now?'aria-current="date" ':'')+'tabindex="'+(chosen?0:-1)+'"><span>'+dt.getUTCDate()+'</span>'+(count?'<small><span class="cal-count-text">'+count+(count===1?' note':' notes')+'</span><span class="cal-count-mobile">'+count+'</span></small>':'')+'</button>';
+ }).join('');
+ const list=selected.map(n=>'<a href="#read/'+esc(n.id)+'"><span>'+esc(n.title||'Untitled')+'</span><small>'+esc(names[n.status]||'Published')+'</small></a>').join('');
+ main.innerHTML='<div class="wrap calendar-page"><div class="flex feed-title"><div class="cal-heading"><button id="cal-year" aria-label="Choose year, '+y+'" aria-haspopup="dialog">'+y+'</button><button id="cal-month" aria-label="Choose month, '+calMonths[m-1]+'" aria-haspopup="dialog">'+calMonths[m-1]+'</button></div><div class="cal-nav"><button class="sub" id="cal-today">Today</button><button class="tool-icon" id="cal-prev" aria-label="Previous month" '+(y===calMin&&m===1?'disabled':'')+'>'+calArrow('prev')+'</button><button class="tool-icon" id="cal-next" aria-label="Next month" '+(y===calMax&&m===12?'disabled':'')+'>'+calArrow('next')+'</button></div></div><div class="cal-weekdays" aria-hidden="true">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(a=>'<span>'+a+'</span>').join('')+'</div><div class="cal-grid" aria-label="'+calMonths[m-1]+' '+y+'" role="group">'+days+'</div><section class="cal-detail"><h3>'+esc(calLong(calCursor))+'</h3><div class="cal-list">'+(list||'<p class="subtle">No notes updated on this date.</p>')+'</div></section></div>';
+ const update=(key,focus)=>{calCursor=key;calendarPage();if(focus)$(focus)?.focus({preventScroll:true})};
+ $('#cal-year').onclick=()=>calendarWheel('year');
+ $('#cal-month').onclick=()=>calendarWheel('month');
+ $('#cal-today').onclick=()=>update(calToday(),'#cal-today');
+ $('#cal-prev').onclick=()=>update(calShift(calCursor,-1),'#cal-prev');
+ $('#cal-next').onclick=()=>update(calShift(calCursor,1),'#cal-next');
+ $('.cal-grid').onclick=e=>{const b=e.target.closest('button[data-cal-day]');if(!b)return;const [yy,mm,dd]=calParts(b.dataset.calDay);if(yy<calMin||yy>calMax)return;update(calChoose(yy,mm,dd),'[data-cal-day="'+b.dataset.calDay+'"]')};
+ $('.cal-grid').onkeydown=e=>{
+  const b=e.target.closest('button[data-cal-day]');if(!b)return;
+  const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};let key;
+  if(e.key in steps){const [yy,mm,dd]=calParts(b.dataset.calDay);key=calISO(calUTC(yy,mm-1,dd+steps[e.key]))}
+  else if(e.key==='Home')key=calChoose(y,m,1);
+  else if(e.key==='End')key=calChoose(y,m,calUTC(y,m,0).getUTCDate());
+  else if(e.key==='PageUp')key=calShift(calCursor,-1);
+  else if(e.key==='PageDown')key=calShift(calCursor,1);
+  else return;
+  const [yy]=calParts(key);if(yy<calMin||yy>calMax)return;
+  e.preventDefault();update(key,'[data-cal-day="'+key+'"]')
+ };
+}
+function calendarWheel(kind){
+ const [y,m,d]=calParts(calCursor),isYear=kind==='year',values=isYear?Array.from({length:calMax-calMin+1},(_,i)=>i+calMin):calMonths;
+ let selected=isYear?y-calMin:m-1;
+ dialog.innerHTML='<div class="cal-picker"><div class="flex"><h2 id="cal-wheel-title">Choose '+kind+'</h2>'+actionIcon('close','close','Close')+'</div><div class="cal-wheel-window"><div class="cal-wheel" id="cal-wheel" role="listbox" tabindex="0" aria-labelledby="cal-wheel-title"><div class="cal-wheel-pad" aria-hidden="true"></div>'+values.map((v,i)=>'<button type="button" class="cal-wheel-item" id="cal-wheel-'+i+'" data-wheel-index="'+i+'" role="option" tabindex="-1" aria-selected="false"><span>'+esc(v)+'</span></button>').join('')+'<div class="cal-wheel-pad" aria-hidden="true"></div></div></div><p class="subtle">Scroll or use arrow keys.</p><div class="actions"><button class="soft" type="button" data-act="close">Cancel</button><button class="primary" type="button" id="cal-wheel-apply">Apply</button></div></div>';
+ const wheel=$('#cal-wheel'),items=[...wheel.querySelectorAll('.cal-wheel-item')];
+ const paint=i=>{selected=Math.max(0,Math.min(values.length-1,i));wheel.setAttribute('aria-activedescendant',items[selected].id);for(let j=0;j<items.length;j++){items[j].classList.toggle('wheel-current',j===selected);items[j].classList.toggle('wheel-near',Math.abs(j-selected)===1);items[j].setAttribute('aria-selected',String(j===selected))}};
+ const go=i=>{paint(i);wheel.scrollTop=selected*calRowHeight};
+ const apply=()=>{calCursor=isYear?calChoose(values[selected],m,d):calChoose(y,selected+1,d);dialog.close();calendarPage();$(isYear?'#cal-year':'#cal-month')?.focus({preventScroll:true})};
+ wheel.addEventListener('scroll',()=>paint(Math.round(wheel.scrollTop/calRowHeight)),{passive:true});
+ wheel.onclick=e=>{const b=e.target.closest('[data-wheel-index]');if(b){go(+b.dataset.wheelIndex);wheel.focus({preventScroll:true})}};
+ wheel.onkeydown=e=>{const next={ArrowUp:selected-1,ArrowDown:selected+1,PageUp:selected-5,PageDown:selected+5,Home:0,End:values.length-1};if(e.key==='Enter'){e.preventDefault();apply()}else if(e.key in next){e.preventDefault();go(next[e.key])}};
+ $('#cal-wheel-apply').onclick=apply;
+ dialog.showModal();go(selected);wheel.focus({preventScroll:true});
+}
+
 let sessionNew='' 
 const baseRoute=route
 route=function(){
@@ -1282,6 +1392,7 @@ route=function(){
  if(p==='write'){prefs.setItem('owner','1');merge();sessionNew=crypto.randomUUID();location.replace('#edit/'+sessionNew);return}
  merge()
  if(p==='index'){dialog.close();bar(p);indexPage();window.scrollTo(0,0);return}
+ if(p==='calendar'){dialog.close();bar(p);calendarPage();window.scrollTo(0,0);return}
  if(['home','subjects','archive',''].includes(p)){state.filter=branches().map.has(k)?k:'';if(state.filter)showPath(state.filter)}
  if(p==='edit'&&owner()){
   dialog.close();bar(p);window.scrollTo(0,0)
