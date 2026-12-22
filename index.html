@@ -260,7 +260,7 @@ dialog:has(.shelf-form){max-height:92dvh;width:min(530px,94%);padding:23px 26px}
  .shelf-form h2{font-size:1.2rem}
 }
 
-</style></head><body><header></header><main></main><footer></footer><dialog></dialog><aside id="toast" role="status"></aside><script id="payload" type="application/json">{"notes":[],"subjects":[],"macros":"","images":{}}</script><script>/* KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors. MIT License.
+.writer label{display:block;margin:12px 0}.writer input,.writer select,.writer textarea{display:block;width:100%;box-sizing:border-box}</style></head><body><header></header><main></main><footer></footer><dialog></dialog><aside id="toast" role="status"></aside><script id="payload" type="application/json">{"notes":[],"subjects":[],"macros":"","images":{}}</script><script>/* KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors. MIT License.
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
@@ -557,16 +557,16 @@ function bar(page){
  document.documentElement.dataset.theme=state.dark?'night':'light'
  const link=(id,text)=>'<a href="#'+id+'" class="'+(id===page?'active':'')+'">'+text+'</a>'
  $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('reading','Reading')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
- $('footer').innerHTML='<div class="wrap foot"><span>© LeectureNote</span>'+(state.admin&&page==='read'?actionIcon('settings','gear','Settings'):'')+'</div>'
+ $('footer').innerHTML='<div class="wrap foot"><span>© LeectureNote</span>'+'</div>'
 }
 function matches(n,q){return q.trim().toLowerCase().split(/\s+/).every(t=>[n.title,n.summary,n.field,n.course,n.chapter,fieldName(n.field),n.body].join(' ').toLowerCase().includes(t))}
 function tree(){
  let list=all(),row=(title,value,icon,num,cls='')=>`<button class="row ${state.filter===value?'sel':''} ${cls}" data-filter="${esc(value)}"><span>${esc(title)}</span><small>${num}</small></button>`
- return `<div class="side-title">Subjects${state.admin?actionIcon('subject','plus','Add subject'):''}</div>`+row('All notes','','all',list.length)+fields.map((f,i)=>{
+ return `<div class="side-title">Subjects</div>`+row('All notes','','all',list.length)+fields.map((f,i)=>{
  const group=list.filter(a=>a.field===f),courses=[...new Set([...group.map(n=>n.course),...state.subjects.filter(v=>v[0]===f).map(v=>v[1])].filter(Boolean))]
  if(!courses.length)return ''
  return `<details open><summary>${fieldName(f)}</summary><div class="branches">${courses.map(c=>row(c,f+'/'+c,'',group.filter(n=>n.course===c).length,'leaf')).join('')||'<small>No subjects yet</small>'}</div></details>`
- }).join('')+(state.admin?shortcuts(list):'')
+ }).join('')
 }
 const empty=text=>'<div class="empty"><p>'+text+'</p>'+(state.admin?btn('new','New note','pen','primary'):'')+'</div>'
 function entry(n){
@@ -660,4 +660,82 @@ document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey))return
  if(e.key.toLowerCase()==='k'&&!dialog.open){e.preventDefault();search()}
 
 })
-Object.assign(state,publication,{identity:true,admin:false});window.onhashchange=route;route()</script></body></html>
+// Writing: drafts stay in this browser; only published notes go to notes.json.
+const notesKey='LeectureNote.notes.v1',tokenKey='LeectureNote.token',api='https://api.github.com/repos/lch0415/lch0415.github.io/contents/notes.json'
+let remote=[]
+const owner=()=>prefs.getItem('owner')==='1'
+const local=()=>JSON.parse(localStorage.getItem(notesKey)||'{}')
+function merge(){
+ state.admin=owner()
+ const m=new Map(publication.notes.concat(remote).map(n=>[n.id,n]))
+ if(state.admin)for(const n of Object.values(local()))if(!m.has(n.id)||n.updated>=m.get(n.id).updated)m.set(n.id,n)
+ state.notes=[...m.values()]
+}
+function keep(id,n){const all=local();if(n)all[id]=n;else delete all[id];localStorage.setItem(notesKey,JSON.stringify(all))}
+async function push(id,note){
+ let token=prefs.getItem(tokenKey)
+ if(!token){token=(prompt('GitHub fine-grained token (this repository only, Contents: Read and write)')||'').trim();if(!token)throw Error('Publishing cancelled.')}
+ const head={Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json'}
+ const check=r=>{if(r.status===401||r.status===403){localStorage.removeItem(tokenKey);throw Error('GitHub rejected the token.')}if(!r.ok)throw Error('GitHub error '+r.status+'. Try again.')}
+ const r=await fetch(api+'?ref=main',{headers:head,cache:'no-store'})
+ let list=[],sha
+ if(r.status!==404){
+  check(r)
+  const bytes=new Uint8Array(await r.arrayBuffer()),pre=new TextEncoder().encode('blob '+bytes.length+'\0')
+  const hash=await crypto.subtle.digest('SHA-1',await new Blob([pre,bytes]).arrayBuffer())
+  sha=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')
+  list=JSON.parse(new TextDecoder().decode(bytes))
+ }
+ list=list.filter(n=>n.id!==id);if(note)list.push(note)
+ let bin='';for(const b of new TextEncoder().encode(JSON.stringify(list,null,1)))bin+=String.fromCharCode(b)
+ check(await fetch(api,{method:'PUT',headers:head,body:JSON.stringify({message:(note?'Publish note: '+note.title:'Remove note'),content:btoa(bin),sha,branch:'main'})}))
+ prefs.setItem(tokenKey,token);remote=list
+}
+function editor(id){
+ const n={id,title:'',field:fields[0],course:'',chapter:'',summary:'',body:'',status:'draft',...byId(id)}
+ const input=(k,l)=>'<label>'+l+'<input name="'+k+'" value="'+esc(n[k])+'"></label>'
+ main.innerHTML=`<div class="wrap"><form class="shelf-form writer">
+ ${input('title','Title')}<label>Field<select name="field">${fields.map(f=>'<option '+choose(f,n.field)+'>'+f+'</option>').join('')}</select></label>
+ ${input('course','Course')}${input('chapter','Chapter')}${input('summary','Summary')}
+ <label>Body (LaTeX)<textarea name="body" rows="16">${esc(n.body)}</textarea></label>
+ <p id="save-state">${n.status==='published'?'Published':'Draft'}</p>
+ <div class="actions end">${n.status==='published'?'<button type="button" class="soft" id="unpub">Unpublish</button>':''}<button type="submit" class="soft">Save</button><button type="button" class="primary" id="pub">Publish to site</button></div>
+ </form><div class="prose" id="preview"></div></div>`
+ const f=main.querySelector('form'),say2=t=>{$('#save-state').textContent=t}
+ const read2=()=>({...n,...Object.fromEntries(new FormData(f)),updated:new Date().toISOString()})
+ const save=()=>{const v=read2();if(!v.title.trim()&&!v.body.trim())return;try{keep(id,v);merge();say2('Saved in this browser'+(n.status==='published'?' · site not updated yet':''))}catch{say2('Could not save. Copy your text before leaving.')}}
+ const show=()=>{const box=f.parentNode.querySelector('#preview');box.innerHTML=tex(f.elements.body.value).html;typeset(box)}
+ f.oninput=()=>{save();clearTimeout(previewTimer);previewTimer=setTimeout(show,300)}
+ f.onsubmit=e=>{e.preventDefault();save()}
+ const send=async(status,button)=>{
+  const v={...read2(),status}
+  if(!v.title.trim()){say('Add a title first.');return}
+  button.disabled=true
+  try{await push(id,status==='published'?v:null);keep(id,v);merge();say(status==='published'?'Published. The site updates in a few minutes.':'Removed from the site.');location.hash='read/'+id}
+  catch(err){say(err.message);button.disabled=false}
+ }
+ $('#pub').onclick=e=>send('published',e.target)
+ if($('#unpub'))$('#unpub').onclick=e=>send('draft',e.target)
+ show()
+}
+const baseRoute=route
+route=function(){
+ const [p,k]=location.hash.slice(1).split('/')
+ if(p==='write'){prefs.setItem('owner','1');merge();location.replace('#edit/'+crypto.randomUUID());return}
+ merge()
+ if(p==='edit'&&owner()){dialog.close();bar(p);editor(k);return}
+ baseRoute()
+}
+document.addEventListener('click',async e=>{
+ const act=e.target.closest('[data-act]')?.dataset.act,id=location.hash.split('/')[1],n=byId(id)
+ if(act==='new')location.hash='write'
+ if(!n)return
+ if(act==='edit')location.hash='edit/'+id
+ if(act==='download'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([n.body]));a.download=(n.title||'note')+'.tex';a.click()}
+ if(act==='delete'&&confirm('Delete “'+n.title+'”?'))try{
+  if(n.status==='published'||remote.some(v=>v.id===id))await push(id,null)
+  keep(id);merge();location.hash='home'
+ }catch(err){say(err.message)}
+})
+Object.assign(state,publication,{identity:true});window.onhashchange=()=>route();route()
+fetch('notes.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(v=>{remote=v;if(!location.hash.startsWith('#edit'))route();else merge()}).catch(()=>{})</script></body></html>
