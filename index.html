@@ -695,7 +695,7 @@ function editor(id){
  const n={id,title:'',field:fields[0],course:'',chapter:'',summary:'',body:'',status:'draft',...byId(id)}
  const input=(k,l)=>'<label>'+l+'<input name="'+k+'" value="'+esc(n[k])+'"></label>'
  main.innerHTML=`<div class="wrap"><form class="shelf-form writer">
- ${input('title','Title')}<label>Field<select name="field">${fields.map(f=>'<option '+choose(f,n.field)+'>'+f+'</option>').join('')}</select></label>
+ ${input('title','Title')}<label>Field<select name="field">${fields.map(f=>'<option value="'+f+'" '+choose(f,n.field)+'>'+fieldName(f)+'</option>').join('')}</select></label>
  ${input('course','Course')}${input('chapter','Chapter')}${input('summary','Summary')}
  <label>Body (LaTeX)<textarea name="body" rows="16">${esc(n.body)}</textarea></label>
  <p id="save-state">${n.status==='published'?'Published':'Draft'}</p>
