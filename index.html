@@ -390,6 +390,64 @@ dialog .cal-wheel .cal-wheel-item.wheel-current{opacity:1;color:var(--text);font
 @media(max-width:470px){.calendar-page .feed-title{gap:5px}.cal-heading button{padding:5px 6px}.cal-nav{gap:0}.cal-nav .tool-icon{width:30px;min-width:30px;height:34px}.cal-nav .sub{padding:5px 6px}.cal-weekdays,.cal-grid{gap:3px}.cal-grid .cal-day{min-height:50px;padding:6px 5px;font-size:.87rem}.cal-day small{gap:3px;font-size:.68rem}.cal-day .cal-count-text{display:none}.cal-day .cal-count-mobile{display:inline}.cal-detail{margin-top:20px}}
 @media(max-width:370px){.top nav a{font-size:.73rem;padding-inline:3px}.cal-heading button{font-size:1.07rem}.cal-nav .sub{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.cal-grid .cal-day,.cal-wheel-item span{transition:none}.cal-wheel-item.wheel-current span{transform:none}}
+/* Sidebar calendar with private date memos. Only note cards get square, inset surfaces. */
+.entry,.entry:is(:hover,:focus-visible,:active){border-radius:0;padding:24px 18px 26px}
+.entry:active{background:var(--hover-surface);color:var(--text)}
+.cat-side{max-height:none;overflow:visible;align-self:start}
+.cat-side .cat-scroll{max-height:35vh;overflow:auto;scrollbar-width:thin}
+.sidebar-calendar{margin:24px 0 0;padding:17px 0 4px;border-top:1px solid var(--line);width:100%;min-width:0}
+.sidebar-calendar .cal-side-title{font-size:.96rem;font-weight:700;padding:0 4px 8px}
+.sidebar-calendar .cal-side-title .tool-icon{height:29px;width:29px}
+.sidebar-calendar .cal-controls{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-bottom:7px}
+.sidebar-calendar .cal-heading{gap:0}
+.sidebar-calendar .cal-heading button{font:650 .84rem/1.5 var(--sans);letter-spacing:-.02em;padding:6px 3px;gap:2px}
+.sidebar-calendar .cal-heading button:after{content:"▾";font-size:.56rem}
+.sidebar-calendar .cal-nav{gap:1px;flex-shrink:0}
+.sidebar-calendar .cal-nav .tool-icon{width:25px;min-width:25px;height:30px}
+.sidebar-calendar .cal-nav .tool-icon svg{width:16px;height:16px}
+.sidebar-calendar .cal-nav .sub{font-size:.68rem;padding:5px 3px}
+.sidebar-calendar .cal-weekdays,.sidebar-calendar .cal-grid{gap:3px}
+.sidebar-calendar .cal-weekdays{margin-bottom:3px}
+.sidebar-calendar .cal-weekdays span{font-size:.62rem;padding:3px 0}
+.sidebar-calendar .cal-grid .cal-day{align-items:center;justify-content:center;min-height:33px;aspect-ratio:1.02;padding:4px 1px 6px;font:550 .76rem/1.25 var(--sans);border-radius:5px;gap:0}
+.sidebar-calendar .cal-day.cal-today{border-color:var(--accent)}
+.sidebar-calendar .cal-day .cal-marks{position:absolute;bottom:3px;display:flex;gap:2px;align-items:center;justify-content:center}
+.cal-mark{width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block}
+.cal-mark.memo{border-radius:1px;background:var(--text)}
+.cal-mark.google{width:5px;height:5px;border-radius:50%;background:transparent;border:1px solid var(--accent)}
+.sidebar-calendar .cal-legend{display:flex;gap:8px;flex-wrap:wrap;padding:7px 2px 0;color:var(--muted);font-size:.65rem}
+.cal-legend span{display:inline-flex;align-items:center;gap:3px}
+.sidebar-calendar .cal-status{font-size:.72rem;color:var(--muted);padding:4px 2px;overflow-wrap:anywhere}
+dialog .cal-date-dialog h2,dialog .cal-google-dialog h2{font-size:1.13rem;letter-spacing:-.025em}
+.cal-date-dialog form{margin-top:10px}
+dialog .cal-date-dialog label{font-weight:600;margin:12px 0 5px}
+.cal-date-dialog textarea{resize:vertical;min-height:116px;max-height:35vh;white-space:pre-wrap}
+.cal-date-dialog .cal-list{margin:5px 0 12px;border-top:1px solid var(--line)}
+.cal-date-dialog .cal-list p,.cal-google-dialog p{margin:7px 0;font-size:.86rem;color:var(--muted)}
+.cal-date-dialog .cal-list a{padding:8px 4px;font-size:.88rem}
+.cal-date-dialog .cal-date-events{margin:8px 0 14px}
+.cal-date-dialog .cal-date-events li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:.86rem}
+.cal-date-dialog .cal-date-events ul{margin:0;padding:0;list-style:none}
+.cal-date-dialog .cal-date-events small{display:block}
+.cal-date-dialog .cal-date-events p{margin:6px 0;font-size:.86rem;color:var(--muted)}
+.cal-date-dialog .cal-form-state,.cal-google-dialog .cal-form-state{min-height:1.2em;margin:6px 0;font-size:.78rem;color:var(--muted)}
+.cal-date-dialog .cal-dialog-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cal-date-dialog a.cal-external,.cal-google-dialog a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+.cal-google-dialog ol{font-size:.87rem;padding-left:23px;color:var(--muted)}
+.cal-google-dialog li{padding:3px 0}
+.cal-google-dialog label{margin:12px 0 4px;font-weight:600}
+.cal-google-dialog .actions{flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+@media(max-width:1020px) and (min-width:901px){.sidebar-calendar .cal-nav .sub{display:none}.sidebar-calendar .cal-heading button{font-size:.78rem}}
+@media(max-width:900px){.cat-side{max-height:none;overflow:visible;position:static}.cat-side .cat-scroll{max-height:35vh}.sidebar-calendar{max-width:430px;margin:14px 0 5px;padding-top:10px}.sidebar-calendar .cal-grid .cal-day{min-height:33px;aspect-ratio:auto;padding-block:7px 10px}.sidebar-calendar .cal-weekdays span{font-size:.72rem}.sidebar-calendar .cal-grid .cal-day{font-size:.85rem}.sidebar-calendar .cal-heading button{font-size:.97rem}.sidebar-calendar .cal-nav .sub{font-size:.81rem}.sidebar-calendar .cal-nav .tool-icon{width:32px;min-width:32px}.sidebar-calendar .cal-legend{font-size:.72rem}.entry,.entry:is(:hover,:focus-visible,:active){padding:19px 13px 21px}}
+@media print{.sidebar-calendar{display:none!important}}
+
+/* A right-click on the TOC or preview opens the same private memo panel. */
+.paper .toc{min-height:180px}
+#memo-context{position:fixed;z-index:35;min-width:132px;padding:5px;background:var(--bg);border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 24px #20140826}
+#memo-context button{display:flex;width:100%;justify-content:flex-start;gap:10px;border-radius:5px;padding:9px 12px;font-weight:550;color:var(--text)}
+#memo-context button:is(:hover,:focus-visible){background:var(--hover-surface)}
+@media(min-width:1100px){.writer.with-wing{width:calc(100% - 425px);margin-left:24px;margin-right:401px}}
+@media print{#memo-context{display:none!important}}
 </style></head><body><header></header><main></main><footer></footer><dialog></dialog><aside id="toast" role="status"></aside><script id="payload" type="application/json">{"notes":[],"subjects":[],"macros":"","images":{}}</script><script>/* KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors. MIT License.
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
@@ -698,7 +756,7 @@ function editShelf(old,fallback=''){
 function bar(page){
  document.documentElement.dataset.theme=state.dark?'night':'light'
  const link=(id,text)=>'<a href="#'+id+'" class="'+(id===page?'active':'')+'">'+text+'</a>'
- $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('index','Index')}${link('reading','Reading')}${link('calendar','Calendar')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
+ $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('index','Index')}${link('reading','Reading')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
  $('footer').innerHTML=`<div class="wrap foot"><span>© LeectureNote</span><a href="#write">Write</a><span id="offline-state" role="status"></span><button id="offline-btn">Save offline</button></div>`;offlineUI()
 }
 function matches(n,q){return q.trim().toLowerCase().split(/\s+/).every(t=>[n.title,n.summary,n.field,n.course,n.chapter,fieldName(n.field),catTitle(categoryOf(n)),n.body].join(' ').toLowerCase().includes(t))}
@@ -708,7 +766,7 @@ function entry(n){
 }
 function home(page){
  main.innerHTML=`<div class="wrap layout"><aside class="side cat-side">${tree()}</aside><div class="feed"></div></div>`
- fill(page)
+ fill(page);calendarPage()
 }
 const sortItems=[['recent','Newest first'],['old','Oldest first'],['title','Title']]
 function sortControl(){
@@ -1047,7 +1105,7 @@ function editor(id){
  <select id="env-list" aria-label="More LaTeX environments"><option value="">More…</option>${envNames.filter(k=>!['theorem','proof','definition','lemma'].includes(k)).concat(['equation','align*','itemize']).map(k=>`<option>${k}</option>`).join('')}</select></div>
  <textarea id="body" aria-label="Body (LaTeX)" spellcheck="false" name="body" placeholder="Write LaTeX, paste an image, or drop a graph here…">${esc(n.body)}</textarea></div>
  <div class="preview"><div class="tools">Preview</div><div class="prose" id="preview"></div></div></div>
- <div class="writefoot"><small>PNG · JPEG · WebP　/　Ctrl or ⌘ + V to paste　/　Ctrl or ⌘ + S to save locally</small><small>Only Publish sends text and referenced images to the public repository.</small></div></form>`
+ <div class="writefoot"><small>PNG · JPEG · WebP　/　Ctrl or ⌘ + V to paste　/　Ctrl or ⌘ + S to save locally</small><small>Only Publish sends text and referenced images to the public repository.</small></div></form>${marginHTML(n)}`
  const f=main.querySelector('form'),body=f.elements.body,box=$('#preview'),status=$('#save-state'),pub=$('#pub'),unpub=$('#unpub'),pick=$('#choose-image')
  const read2=()=>({id,title:f.elements.title.value,...getCategory(),prerequisites:getPre(),chapter:f.elements.chapter.value,summary:f.elements.summary.value,body:body.value,source,updated:new Date().toISOString(),status:n.status,baseUpdated:expected})
  const save=()=>{
@@ -1088,7 +1146,7 @@ function editor(id){
    if(f.isConnected)location.hash='read/'+id
   }catch(e){status.textContent=e.message;say(e.message)}finally{writing=false;for(const el of f.elements)el.disabled=false}
  }
- pub.onclick=()=>send('published');if(unpub)unpub.onclick=()=>send('draft');show()
+ pub.onclick=()=>send('published');if(unpub)unpub.onclick=()=>send('draft');show();wing(n)
 }
 
 // Private workspace: independent opt-in, no draft fields in the publication store.
@@ -1143,13 +1201,13 @@ async function syncNotebook(){const sess=syncSession;if(!sess?.workspace)return;
 
 // Marginalia are always local/private. They never enter the body, TeX or print view.
 let selectionHint=null;
-function captureHint(){const root=$('.paper article .prose');if(!root)return;const sel=window.getSelection();if(!sel?.rangeCount||sel.isCollapsed||!root.contains(sel.anchorNode))return;const start=sel.getRangeAt(0).startContainer;let anchor='';for(const h of root.querySelectorAll('h2,h3,.env[id],[id^=eq]'))if(h.contains(start)||h.compareDocumentPosition(start)&4)anchor=h.id;selectionHint={quote:sel.toString().trim().slice(0,420),anchor}}
+function captureHint(){const body=$('.writer #body');if(body&&document.activeElement===body&&body.selectionEnd>body.selectionStart){selectionHint={quote:body.value.slice(body.selectionStart,body.selectionEnd).trim().slice(0,420),anchor:''};return}const root=$('.paper article .prose')||$('.writer #preview');if(!root)return;const sel=window.getSelection();if(!sel?.rangeCount||sel.isCollapsed||!root.contains(sel.anchorNode))return;const start=sel.getRangeAt(0).startContainer;let anchor='';for(const h of root.querySelectorAll('h2,h3,.env[id],[id^=eq]'))if(h.contains(start)||h.compareDocumentPosition(start)&4)anchor=h.id;selectionHint={quote:sel.toString().trim().slice(0,420),anchor}}
 document.addEventListener('selectionchange',captureHint);
 function refreshWing(){const box=$('#wing');if(!box)return;const k=box.dataset.id,rows=Object.values(margins()).filter(x=>x.note===k).sort((a,b)=>Number(a.done)-Number(b.done)||b.updated.localeCompare(a.updated));$('#wing-count').textContent=rows.length||'';
  $('#wing-list').innerHTML=rows.map(m=>`<section data-mid="${esc(m.id)}" class="mn ${m.done?'resolved':''}">${m.quote?`<button class="quote" data-m="jump">${esc(m.quote)} ↗</button>`:''}<div class="memo-body">${shelfMemo(m.text)}</div><div class="mn-actions"><small>${esc(date(m.updated))}</small><button data-m="toggle">${m.done?'Reopen':'Resolve'}</button><button data-m="edit">Edit</button><button data-m="remove">Delete</button></div></section>`).join('')||'<p class="subtle">Select text in the note before opening a memo to save the quotation with it.</p>';typeset($('#wing-list'))}
 function wing(n){selectionHint=null;let id='',original='',hint=null;const box=$('#wing'),field=$('#margin-text'),quote=$('#margin-quote');if(!box)return;
  const reset=()=>{id='';original='';hint=null;field.value='';quote.textContent='';$('#margin-save').textContent='Save memo';$('#margin-edit-cancel').hidden=true;sessionStorage.removeItem('mn-temp.'+n.id)};
- const show=on=>{box.hidden=!on;$('.paper').classList.toggle('with-wing',on);$('#wing-open').setAttribute('aria-expanded',String(on));if(on){captureHint();if(!id&&selectionHint&&!field.value){hint=selectionHint;quote.textContent=hint.quote}refreshWing()}};
+ const show=on=>{box.hidden=!on;($('.paper')||$('.writer'))?.classList.toggle('with-wing',on);$('#wing-open').setAttribute('aria-expanded',String(on));if(on){captureHint();if(!id&&selectionHint&&!field.value){hint=selectionHint;quote.textContent=hint.quote}refreshWing()}};
  try{let draft=JSON.parse(sessionStorage.getItem('mn-temp.'+n.id)||'null');if(draft){field.value=draft.text;hint=draft.hint;quote.textContent=hint?.quote||''}}catch{}
  field.oninput=()=>{try{sessionStorage.setItem('mn-temp.'+n.id,JSON.stringify({text:field.value,hint}))}catch{}};
  $('#wing-open').onpointerdown=captureHint;$('#wing-open').onclick=()=>show(box.hidden);$('#wing-close').onclick=()=>show(false);$('#margin-edit-cancel').onclick=reset;
@@ -1159,9 +1217,34 @@ function wing(n){selectionHint=null;let id='',original='',hint=null;const box=$(
  if(a==='toggle')putMemo({...m,done:!m.done,updated:stamp()});
  if(a==='remove'&&confirm('Delete this memo?')){const rows=margins();delete rows[key];localStorage.setItem(memoKey,JSON.stringify(rows));changedPrivate();if(id===key)reset()}
  if(a==='edit'){if(field.value&&!confirm('Replace the memo you are editing?'))return;id=key;original=m.updated;hint=m;field.value=m.text;quote.textContent=m.quote;$('#margin-save').textContent='Save changes';$('#margin-edit-cancel').hidden=false;field.focus()}
- if(a==='jump'){const root=$('.paper article .prose'),place=m.anchor&&document.getElementById(m.anchor);let target=place||Array.from(root.children).find(el=>m.quote&&el.textContent.includes(m.quote))||root;show(false);jumpTo(target);const walker=document.createTreeWalker(root,4);let node;while(node=walker.nextNode()){let at=node.data.indexOf(m.quote);if(at<0||!m.quote)continue;const r=document.createRange();r.setStart(node,at);r.setEnd(node,at+m.quote.length);const s=getSelection();s.removeAllRanges();s.addRange(r);node.parentElement.scrollIntoView({block:'center'});break}}
+ if(a==='jump'){const root=$('.paper article .prose')||$('.writer #preview'),body=$('.writer #body');if(!root)return;if(body&&m.quote&&body.value.includes(m.quote)){show(false);const at=body.value.indexOf(m.quote);body.focus();body.setSelectionRange(at,at+m.quote.length);return}const place=m.anchor&&document.getElementById(m.anchor);let target=place||Array.from(root.children).find(el=>m.quote&&el.textContent.includes(m.quote))||root;show(false);jumpTo(target);const walker=document.createTreeWalker(root,4);let node;while(node=walker.nextNode()){let at=node.data.indexOf(m.quote);if(at<0||!m.quote)continue;const r=document.createRange();r.setStart(node,at);r.setEnd(node,at+m.quote.length);const s=getSelection();s.removeAllRanges();s.addRange(r);node.parentElement.scrollIntoView({block:'center'});break}}
  refreshWing()}catch(err){say(err.message)}};box.onkeydown=e=>{if(e.key==='Escape')show(false)};refreshWing()}
-function marginHTML(n){return `<button id="wing-open" class="wing-tab" aria-controls="wing" aria-expanded="false">✎ Memo <b id="wing-count"></b></button><aside id="wing" data-id="${esc(n.id)}" hidden aria-label="Private notes"><div class="flex"><h2>Margin notes</h2><button id="wing-close">Close <span class="motion-glyph" aria-hidden="true">×</span></button></div><p class="subtle">Private · ${privateOn()?'Private sync connected':'Stored on this device'} · Excluded from print</p><form id="margin-form"><textarea id="margin-text" rows="4" aria-label="Question or memo" placeholder="Why is this assumption needed?  $…$ for math"></textarea><blockquote id="margin-quote"></blockquote><div class="mn-actions"><button id="pin-quote" type="button">Quote selection</button><button type="button" id="clear-quote">Clear quote</button><button type="button" id="margin-edit-cancel" hidden>Cancel</button><button id="margin-save" class="primary">Save memo</button></div></form><div id="wing-list"></div></aside>`}
+function marginHTML(n){return `<button type="button" id="wing-open" class="wing-tab" title="Open private memo (also available from the right-side context menu)" aria-controls="wing" aria-expanded="false">✎ Memo <b id="wing-count"></b></button><aside id="wing" data-id="${esc(n.id)}" hidden aria-label="Private notes"><div class="flex"><h2>Margin notes</h2><button id="wing-close">Close <span class="motion-glyph" aria-hidden="true">×</span></button></div><p class="subtle">Private · ${privateOn()?'Private sync connected':'Stored on this device'} · Excluded from print</p><form id="margin-form"><textarea id="margin-text" rows="4" aria-label="Question or memo" placeholder="Why is this assumption needed?  $…$ for math"></textarea><blockquote id="margin-quote"></blockquote><div class="mn-actions"><button id="pin-quote" type="button">Quote selection</button><button type="button" id="clear-quote">Clear quote</button><button type="button" id="margin-edit-cancel" hidden>Cancel</button><button id="margin-save" class="primary">Save memo</button></div></form><div id="wing-list"></div></aside>`}
+
+
+// Right-side memo context menu for the reader and editor.
+let memoContext=null,memoReturn=null;
+function closeMemoContext(restore=false){if(memoContext){memoContext.remove();memoContext=null;if(restore&&memoReturn?.isConnected)memoReturn.focus({preventScroll:true});memoReturn=null}}
+function memoContextTarget(el,x,y){
+ if(!$('#wing-open')||$('#wing')?.contains(el)||el.closest('dialog,a,input,textarea,select,[contenteditable]'))return false;
+ if(el.closest('.toc,.writer .preview,.wing-tab'))return true;
+ const article=$('.paper article');if(!article)return false;
+ const rect=article.getBoundingClientRect();return x>rect.right+4&&y>rect.top&&y<innerHeight;
+}
+function showMemoContext(x,y,origin){
+ closeMemoContext();captureHint();memoReturn=origin;
+ const menu=document.createElement('div');menu.id='memo-context';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Note actions');
+ const action=document.createElement('button');action.type='button';action.setAttribute('role','menuitem');action.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Memo</span>';
+ menu.append(action);document.body.append(menu);memoContext=menu;
+ const rect=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(x,innerWidth-rect.width-8))+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-rect.height-8))+'px';
+ action.onclick=()=>{closeMemoContext();const open=$('#wing-open');if(open&&$('#wing')?.hidden)open.click();$('#margin-text')?.focus({preventScroll:true})};action.focus({preventScroll:true})
+}
+document.addEventListener('contextmenu',e=>{if(!(e.target instanceof Element)||!memoContextTarget(e.target,e.clientX,e.clientY))return;e.preventDefault();showMemoContext(e.clientX,e.clientY,e.target.closest('button,[tabindex]')||$('#wing-open'))});
+document.addEventListener('keydown',e=>{if(memoContext&&e.key==='Escape'){e.preventDefault();closeMemoContext(true);return}if((e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))&&e.target instanceof Element){const r=e.target.getBoundingClientRect();if(memoContextTarget(e.target,r.right,r.top)){e.preventDefault();showMemoContext(r.right,r.top,e.target)}}});
+document.addEventListener('pointerdown',e=>{if(memoContext&&!memoContext.contains(e.target))closeMemoContext()});
+window.addEventListener('hashchange',()=>closeMemoContext());
+window.addEventListener('resize',()=>closeMemoContext());
+window.addEventListener('scroll',()=>closeMemoContext(),{passive:true});
 
 // Build an index with the same numbering rules as tex(), including equations.
 const refsOf=new Map();let directory=null;
@@ -1272,7 +1355,7 @@ function ordered(hide=false){const {kids}=branches(),stack=[...roots].reverse(),
 function catOptions(k,except='',field=''){return ordered().filter(id=>(!except||!childOf(id,except))&&(!field||childOf(id,rootFor(field)))).map(id=>`<option value="${id}" ${choose(id,k)}>${esc(catTitle(id))}</option>`).join('')}
 function tree(){const {map,kids}=branches(),totals=new Map();for(const n of all())for(const c of trail(categoryOf(n)))totals.set(c.id,(totals.get(c.id)||0)+1);
  const row=k=>{const c=map.get(k),has=kids.has(k),sel=k===state.filter;return `<div class="catline${sel?' picked':''}" style="--level:${Math.min(8,trail(k).length-1)}">${has?`<button type="button" data-togglecat="${k}" aria-label="${esc(c.name)} Subcategory" aria-expanded="${!collapsed.has(k)}"><span class="motion-glyph" aria-hidden="true">${collapsed.has(k)?'▸':'▾'}</span></button>`:'<span class="twig">·</span>'}<button type="button" data-catfilter="${k}" title="${esc(catTitle(k))}" ${sel?'aria-current="true"':''}><span>${esc(c.name)}</span><small>${totals.get(k)||0}</small></button>${state.admin?`<button class="add-child" data-catadd="${k}" aria-label="${esc(c.name)} Add child"><span class="motion-glyph motion-plus" aria-hidden="true">+</span></button>`:''}</div>`};
- return `<div class="flex cat-top"><b>Subjects</b>${state.admin?'<button data-catadd="'+(state.filter||'math')+'"><span class="motion-glyph motion-plus" aria-hidden="true">+</span> Add</button>':'<button data-enable>Manage my categories</button>'}</div><button class="row ${state.filter?'':'sel'}" data-catfilter=""><span>All notes</span><small>${all().length}</small></button><div class="cat-scroll">${ordered(true).map(row).join('')}</div>`}
+ return `<div class="flex cat-top"><b>Subjects</b>${state.admin?'':'<button data-enable>Manage my categories</button>'}</div><button class="row ${state.filter?'':'sel'}" data-catfilter=""><span>All notes</span><small>${all().length}</small></button><div class="cat-scroll">${ordered(true).map(row).join('')}</div><section id="sidebar-calendar" class="sidebar-calendar" aria-label="Calendar"></section>`}
 function catView(page){const k=state.filter;if(!k)return '';const kids=branches().kids.get(k)||[],saved=state.admin?booksHere().filter(a=>a.field&&childOf(categoryOf(a),k)):[];
  return `<div class="cat-head"><div class="cat-crumb">${crumb(k,page)}</div>${state.admin?`<div class="cat-tools"><button data-catadd="${k}"><span class="motion-glyph motion-plus" aria-hidden="true">+</span> Subcategory</button><button data-composecat="${k}"><span class="motion-glyph motion-plus" aria-hidden="true">+</span> Note</button><button data-newlist="${k}"><span class="motion-glyph motion-plus" aria-hidden="true">+</span> List</button><button data-catbook="${k}"><span class="motion-glyph motion-plus" aria-hidden="true">+</span> Resource</button>${roots.includes(k)?'':`<button data-catmanage="${k}">Rename or move</button>`}</div>`:''}${kids.length?`<div class="cat-chips">${kids.map(c=>`<a href="#${page}/${c.id}">${esc(c.name)} ›</a>`).join('')}</div>`:''}${state.admin?listPanel(k):''}${saved.length?`<details class="cat-reading"><summary>My reading list · ${saved.length} <small>Private</small></summary>${saved.map(a=>`<a href="#reading/${a.id}">${esc(a.title)} ↗</a>`).join('')}</details>`:''}</div>`}
 function showPath(id){for(const p of trail(id))collapsed.delete(p.id);prefs.setItem('LeectureNote.folded',JSON.stringify([...collapsed]))}
@@ -1285,7 +1368,7 @@ function catForm(parent,edit='',done=null){const before=localStorage.getItem(cat
  dialog.showModal();f.elements.label.focus()}
 function categoryEvents(){document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,pg=location.hash.slice(1).split('/')[0],page=['subjects','archive'].includes(pg)?pg:'home';
  if('enable' in d){prefs.setItem('owner','1');merge();route();return}
- if('togglecat' in d){const k=d.togglecat;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);prefs.setItem('LeectureNote.folded',JSON.stringify([...collapsed]));const aside=$('.cat-side'),top=aside.scrollTop;aside.innerHTML=tree();aside.scrollTop=top;return}
+ if('togglecat' in d){const k=d.togglecat;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);prefs.setItem('LeectureNote.folded',JSON.stringify([...collapsed]));const aside=$('.cat-side'),top=aside.scrollTop;aside.innerHTML=tree();calendarPage();aside.scrollTop=top;return}
  if('catfilter' in d){const v=d.catfilter,hash=page+(v?'/'+v:'');if(location.hash==='#'+hash)route();else location.hash=hash;return}
  if(d.catadd)catForm(d.catadd);if(d.catmanage)catForm(branches().map.get(d.catmanage).parent,d.catmanage);
  if(d.composecat){targetCategory=d.composecat;location.hash='write'}if(d.catbook){readShelf();editShelf(null,d.catbook)}
@@ -1319,7 +1402,7 @@ function listsUI(){
  window.addEventListener('storage',e=>{if(e.key===listKey&&$('#private-lists'))redrawLists();if(e.key===catKey){treeCache=null;if($('.cat-side')&&!dialog.open&&!$('.todo-add input:focus'))route()}})
 }
 
-// Calendar: read-only view of the existing note timestamps, without a new storage format.
+// Sidebar calendar with private date memos; Google events are held only in memory.
 const calMonths=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,i,1))));
 const calMin=1900,calMax=2100,calRowHeight=44;
 let calCursor=null;
@@ -1335,36 +1418,79 @@ function calShift(k,amount){const [y,m,d]=calParts(k),a=calUTC(y,m-1+amount,1);i
 function calDays(k){const [y,m]=calParts(k),first=calUTC(y,m-1,1),start=1-first.getUTCDay(),size=Math.ceil((first.getUTCDay()+calUTC(y,m,0).getUTCDate())/7)*7;return Array.from({length:size},(_,i)=>calUTC(y,m-1,start+i))}
 function calNotes(){const rows=new Map();for(const n of all()){const key=calKey(n.updated);if(!key)continue;if(!rows.has(key))rows.set(key,[]);rows.get(key).push(n)}for(const list of rows.values())list.sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));return rows}
 const calArrow=(direction)=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(direction==='prev'?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';
-function calendarPage(){
- if(!calCursor)calCursor=calToday();
- const [y,m,d]=calParts(calCursor),today=calToday(),rows=calNotes(),selected=rows.get(calCursor)||[];
- const days=calDays(calCursor).map(dt=>{
-  const key=calISO(dt),count=rows.get(key)?.length||0,outside=dt.getUTCMonth()!==m-1,chosen=key===calCursor,now=key===today;
-  const label=calLong(key)+(count?' · '+count+(count===1?' note updated':' notes updated'):'');
-  return '<button type="button" class="cal-day'+(outside?' cal-outside':'')+(now?' cal-today':'')+'" data-cal-day="'+key+'" aria-label="'+esc(label)+'" aria-pressed="'+chosen+'" '+(now?'aria-current="date" ':'')+'tabindex="'+(chosen?0:-1)+'"><span>'+dt.getUTCDate()+'</span>'+(count?'<small><span class="cal-count-text">'+count+(count===1?' note':' notes')+'</span><span class="cal-count-mobile">'+count+'</span></small>':'')+'</button>';
- }).join('');
- const list=selected.map(n=>'<a href="#read/'+esc(n.id)+'"><span>'+esc(n.title||'Untitled')+'</span><small>'+esc(names[n.status]||'Published')+'</small></a>').join('');
- main.innerHTML='<div class="wrap calendar-page"><div class="flex feed-title"><div class="cal-heading"><button id="cal-year" aria-label="Choose year, '+y+'" aria-haspopup="dialog">'+y+'</button><button id="cal-month" aria-label="Choose month, '+calMonths[m-1]+'" aria-haspopup="dialog">'+calMonths[m-1]+'</button></div><div class="cal-nav"><button class="sub" id="cal-today">Today</button><button class="tool-icon" id="cal-prev" aria-label="Previous month" '+(y===calMin&&m===1?'disabled':'')+'>'+calArrow('prev')+'</button><button class="tool-icon" id="cal-next" aria-label="Next month" '+(y===calMax&&m===12?'disabled':'')+'>'+calArrow('next')+'</button></div></div><div class="cal-weekdays" aria-hidden="true">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(a=>'<span>'+a+'</span>').join('')+'</div><div class="cal-grid" aria-label="'+calMonths[m-1]+' '+y+'" role="group">'+days+'</div><section class="cal-detail"><h3>'+esc(calLong(calCursor))+'</h3><div class="cal-list">'+(list||'<p class="subtle">No notes updated on this date.</p>')+'</div></section></div>';
- const update=(key,focus)=>{calCursor=key;calendarPage();if(focus)$(focus)?.focus({preventScroll:true})};
- $('#cal-year').onclick=()=>calendarWheel('year');
- $('#cal-month').onclick=()=>calendarWheel('month');
- $('#cal-today').onclick=()=>update(calToday(),'#cal-today');
- $('#cal-prev').onclick=()=>update(calShift(calCursor,-1),'#cal-prev');
- $('#cal-next').onclick=()=>update(calShift(calCursor,1),'#cal-next');
- $('.cal-grid').onclick=e=>{const b=e.target.closest('button[data-cal-day]');if(!b)return;const [yy,mm,dd]=calParts(b.dataset.calDay);if(yy<calMin||yy>calMax)return;update(calChoose(yy,mm,dd),'[data-cal-day="'+b.dataset.calDay+'"]')};
- $('.cal-grid').onkeydown=e=>{
-  const b=e.target.closest('button[data-cal-day]');if(!b)return;
-  const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};let key;
-  if(e.key in steps){const [yy,mm,dd]=calParts(b.dataset.calDay);key=calISO(calUTC(yy,mm-1,dd+steps[e.key]))}
-  else if(e.key==='Home')key=calChoose(y,m,1);
-  else if(e.key==='End')key=calChoose(y,m,calUTC(y,m,0).getUTCDate());
-  else if(e.key==='PageUp')key=calShift(calCursor,-1);
-  else if(e.key==='PageDown')key=calShift(calCursor,1);
-  else return;
-  const [yy]=calParts(key);if(yy<calMin||yy>calMax)return;
-  e.preventDefault();update(key,'[data-cal-day="'+key+'"]')
- };
+const calMemoKey='LeectureNote.calendar-memos.v1';
+function calMemos(){if(!state.admin)return {};try{const data=JSON.parse(localStorage.getItem(calMemoKey)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{}}catch{return {}}}
+function calMemoValue(key){const value=calMemos()[key];return typeof value==='string'?value:''}
+const googleClientKey='LeectureNote.google-calendar-client.v1',googleScope='https://www.googleapis.com/auth/calendar.events.readonly';
+let calGoogleToken='',calGoogleUntil=0,calGoogleCache=new Map(),calGoogleBusy=new Set(),calGoogleMessage='',calGoogleGeneration=0,calGoogleTimer=0,calGoogleScript=null;
+const googleClientID=()=>prefs.getItem(googleClientKey)||'';
+function calGoogleActive(){return state.admin&&!!calGoogleToken&&Date.now()<calGoogleUntil}
+function calGoogleClear(){calGoogleGeneration++;clearTimeout(calGoogleTimer);calGoogleToken='';calGoogleUntil=0;calGoogleCache.clear();calGoogleBusy.clear()}
+function calMonthKey(key){return key.slice(0,7)}
+function calEventDays(item){const start=item.start?.date||calKey(item.start?.dateTime),allDay=!!item.start?.date;let end=item.end?.date;if(!end&&item.end?.dateTime){const ts=Date.parse(item.end.dateTime);if(Number.isFinite(ts)){const k=calKey(ts-1),[y,m,d]=calParts(k);end=calISO(calUTC(y,m-1,d+1))}}if(!start)return null;if(!end||end<=start){const [y,m,d]=calParts(start);end=calISO(calUTC(y,m-1,d+1))}return {start,end,allDay,title:typeof item.summary==='string'?item.summary:'(Untitled event)',time:allDay?'All day':new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Seoul'}).format(new Date(item.start.dateTime))}}
+function calEventsOn(key){if(!calGoogleActive())return [];const merged=new Map();for(const rows of calGoogleCache.values())for(const e of rows)if(e.start<=key&&key<e.end)merged.set(e.id,e);return [...merged.values()]}
+function calGooglePaint(){if($('#sidebar-calendar'))calendarPage(false);const list=$('#cal-google-events');if(list&&dialog.open)list.innerHTML=calGoogleEventHTML(list.dataset.date)}
+async function calGoogleLoad(key,force=false){
+ if(!calGoogleActive())return;const month=calMonthKey(key);if(calGoogleBusy.has(month)||(!force&&calGoogleCache.has(month)))return;
+ const generation=calGoogleGeneration,token=calGoogleToken,days=calDays(key),first=calISO(days[0]),last=days.at(-1),end=calISO(calUTC(last.getUTCFullYear(),last.getUTCMonth(),last.getUTCDate()+1));
+ calGoogleBusy.add(month);calGoogleMessage='';calGooglePaint();
+ try{
+  const rows=[];let page='';
+  do{const q=new URLSearchParams({timeMin:first+'T00:00:00+09:00',timeMax:end+'T00:00:00+09:00',timeZone:'Asia/Seoul',singleEvents:'true',orderBy:'startTime',maxResults:'250',fields:'nextPageToken,items(id,summary,start,end)'});if(page)q.set('pageToken',page);
+  const response=await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?'+q,{headers:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(generation!==calGoogleGeneration)return;if(response.status===401){calGoogleClear();calGoogleMessage='Google session expired. Reconnect to refresh events.';return}
+  if(!response.ok)throw Error('Google Calendar could not load (HTTP '+response.status+'). Check API setup and consent.');
+  const data=await response.json();for(const item of data.items||[]){const e=calEventDays(item);if(e)rows.push({...e,id:typeof item.id==='string'?item.id:JSON.stringify(e)})}page=data.nextPageToken||'';
+  }while(page&&rows.length<5000);
+  if(generation!==calGoogleGeneration)return;calGoogleCache.set(month,rows);if(calGoogleCache.size>6)calGoogleCache.delete(calGoogleCache.keys().next().value);
+ }catch(e){if(generation===calGoogleGeneration)calGoogleMessage=String(e.message||e)}
+ finally{if(generation===calGoogleGeneration){calGoogleBusy.delete(month);calGooglePaint()}else if(!calGoogleToken)calGooglePaint()}
 }
+function calGoogleEventHTML(key){const events=calEventsOn(key);if(!state.admin)return '';if(events.length)return '<ul>'+events.map(e=>'<li>'+esc(e.title)+'<small>'+esc(e.start===key?e.time:'Continues')+'</small></li>').join('')+'</ul>';if(calGoogleMessage)return '<p>'+esc(calGoogleMessage)+'</p>';if(calGoogleActive())return '<p>'+(calGoogleBusy.has(calMonthKey(key))?'Loading events…':'No Google Calendar events.')+'</p>';return '<p>Connect Google Calendar from the calendar settings to display events.</p>'}
+function calGoogleLibrary(){if(window.google?.accounts?.oauth2)return Promise.resolve();if(calGoogleScript)return calGoogleScript;calGoogleScript=new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='https://accounts.google.com/gsi/client';el.async=true;el.onload=()=>resolve();el.onerror=()=>{el.remove();calGoogleScript=null;reject(Error('Google sign-in could not load. Check your connection.'))};document.head.append(el)});return calGoogleScript}
+function calGoogleSettings(){
+ if(!state.admin)return;
+ const connected=calGoogleActive();
+ dialog.innerHTML='<div class="cal-google-dialog"><div class="flex"><h2>Google Calendar</h2>'+actionIcon('close','close','Close')+'</div><p>Read-only access to your primary Google Calendar. Events stay in this browser session and are never added to public notes.</p><p><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Open Google Calendar</a></p><details '+(googleClientID()?'':'open')+'><summary>Connection setup</summary><ol><li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and enable the Google Calendar API in a project.</li><li>Configure the OAuth consent screen and add your account as a test user if required.</li><li>Create an OAuth client of type Web application. Add <strong>https://lch0415.github.io</strong> to Authorized JavaScript origins.</li><li>Copy its client ID (not the client secret) below.</li></ol></details><label for="cal-google-id">OAuth client ID</label><input id="cal-google-id" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com" value="'+esc(googleClientID())+'"><p class="cal-form-state" id="cal-google-message" role="status">'+esc(connected?'Connected for this session.':calGoogleMessage||'Not connected.')+'</p><div class="actions">'+(connected?'<button id="cal-google-refresh" class="soft">Refresh</button><button id="cal-google-disconnect" class="soft">Disconnect</button>':'')+'<button class="primary" id="cal-google-connect">'+(connected?'Reconnect':'Connect')+'</button></div></div>';
+ const msg=$('#cal-google-message'),connect=$('#cal-google-connect'),input=$('#cal-google-id');
+ connect.disabled=true;calGoogleLibrary().then(()=>{connect.disabled=false}).catch(e=>{msg.textContent=e.message});
+ connect.onclick=()=>{const id=input.value.trim();if(!/^[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(id)){msg.textContent='Enter a valid OAuth client ID.';return}
+  if(!window.google?.accounts?.oauth2){msg.textContent='Google sign-in is not ready. Reopen settings and try again.';return}
+  try{const client=google.accounts.oauth2.initTokenClient({client_id:id,scope:googleScope,callback:r=>{
+   if(r.error||!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,googleScope)){msg.textContent='Calendar access was not granted.';return}
+   if(!state.admin)return;calGoogleClear();calGoogleToken=r.access_token;calGoogleUntil=Date.now()+(Math.max(1,Number(r.expires_in)||3600)-1)*1000;prefs.setItem(googleClientKey,id);calGoogleMessage='';calGoogleTimer=setTimeout(()=>{calGoogleClear();calGoogleMessage='Google session expired. Reconnect to refresh events.';calGooglePaint()},Math.max(0,calGoogleUntil-Date.now()));if(dialog.open&&dialog.contains(msg))dialog.close();calGoogleLoad(calCursor,true);calGooglePaint();
+  },error_callback:r=>{msg.textContent=r.type==='popup_closed'?'Sign-in cancelled.':'Google sign-in could not open. Check popup settings.'}});client.requestAccessToken({prompt:'consent'})}catch(e){msg.textContent=e.message}
+ };
+ if(connected){$('#cal-google-refresh').onclick=()=>{dialog.close();calGoogleLoad(calCursor,true)};$('#cal-google-disconnect').onclick=()=>{const token=calGoogleToken;calGoogleClear();calGoogleMessage='';if(window.google?.accounts?.oauth2&&token)try{google.accounts.oauth2.revoke(token,()=>{})}catch{}dialog.close();calGooglePaint()}}
+ dialog.showModal();
+}
+function calendarDateDialog(key){
+ const rows=calNotes().get(key)||[],list=rows.map(n=>'<a href="#read/'+esc(n.id)+'"><span>'+esc(n.title||'Untitled')+'</span><small>'+esc(names[n.status]||'Published')+'</small></a>').join('');
+ const original=calMemoValue(key);
+ dialog.innerHTML='<section class="cal-date-dialog"><div class="flex"><h2>'+esc(calLong(key))+'</h2>'+actionIcon('close','close','Close')+'</div>'+(state.admin?'<form id="cal-date-form"><label for="cal-date-memo">Memo</label><textarea id="cal-date-memo" rows="5" maxlength="12000" placeholder="Study plans, reminders, or thoughts…">'+esc(original)+'</textarea><p class="cal-form-state" role="status" id="cal-memo-state">Private · saved in this browser</p><div class="cal-dialog-bottom"><button class="primary" type="submit">Save memo</button></div></form>':'')+'<div class="cal-date-events"><h3 class="small">Notes updated</h3><div class="cal-list">'+(list||'<p>No notes updated on this date.</p>')+'</div></div>'+(state.admin?'<div class="cal-date-events"><h3 class="small">Google Calendar</h3><div id="cal-google-events" data-date="'+key+'">'+calGoogleEventHTML(key)+'</div><a class="cal-external" href="https://calendar.google.com/calendar/u/0/r/day/'+key.replaceAll('-','/')+'" target="_blank" rel="noopener noreferrer">Open in Google Calendar ↗</a></div>':'')+'</section>';
+ if(state.admin){$('#cal-date-form').onsubmit=e=>{e.preventDefault();if(!state.admin)return;const field=$('#cal-date-memo'),msg=$('#cal-memo-state');try{const data=calMemos();if(calMemoValue(key)!==original&&calMemoValue(key)!==field.value.trim())throw Error('Memo changed in another tab. Close and reopen this date.');const value=field.value.trim();if(value)data[key]=value;else delete data[key];localStorage.setItem(calMemoKey,JSON.stringify(data));dialog.close();calendarPage(false);$('[data-cal-day="'+key+'"]')?.focus({preventScroll:true})}catch(e){msg.textContent='Could not save memo: '+e.message}}}
+ dialog.showModal();if(calGoogleActive())calGoogleLoad(key);
+}
+function calendarPage(load=true){
+ const panel=$('#sidebar-calendar');if(!panel)return;
+ if(!calCursor)calCursor=calToday();
+ const [y,m,d]=calParts(calCursor),today=calToday(),rows=calNotes(),memos=calMemos();
+ const days=calDays(calCursor).map(dt=>{
+  const key=calISO(dt),count=rows.get(key)?.length||0,memo=typeof memos[key]==='string'&&!!memos[key],events=calEventsOn(key).length,outside=dt.getUTCMonth()!==m-1,chosen=key===calCursor,now=key===today;
+  const label=calLong(key)+(count?' · '+count+(count===1?' note updated':' notes updated'):'')+(memo?' · Memo':'')+(events?' · '+events+' Google Calendar events':'');
+  return '<button type="button" class="cal-day'+(outside?' cal-outside':'')+(now?' cal-today':'')+'" data-cal-day="'+key+'" aria-label="'+esc(label)+'" aria-pressed="'+chosen+'" '+(now?'aria-current="date" ':'')+'tabindex="'+(chosen?0:-1)+'"><span>'+dt.getUTCDate()+'</span>'+(count||memo||events?'<span class="cal-marks" aria-hidden="true">'+(count?'<i class="cal-mark"></i>':'')+(memo?'<i class="cal-mark memo"></i>':'')+(events?'<i class="cal-mark google"></i>':'')+'</span>':'')+'</button>';
+ }).join('');
+ panel.innerHTML='<div class="flex cal-side-title"><span>Calendar</span>'+(state.admin?'<button title="Google Calendar settings" aria-label="Google Calendar settings" id="cal-google-settings" class="tool-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7.5"/></svg></button>':'')+'</div><div class="cal-controls"><div class="cal-heading"><button id="cal-year" aria-label="Choose year, '+y+'" aria-haspopup="dialog">'+y+'</button><button id="cal-month" aria-label="Choose month, '+calMonths[m-1]+'" aria-haspopup="dialog">'+calMonths[m-1]+'</button></div><div class="cal-nav"><button class="sub" id="cal-today">Today</button><button class="tool-icon" id="cal-prev" aria-label="Previous month" '+(y===calMin&&m===1?'disabled':'')+'>'+calArrow('prev')+'</button><button class="tool-icon" id="cal-next" aria-label="Next month" '+(y===calMax&&m===12?'disabled':'')+'>'+calArrow('next')+'</button></div></div><div class="cal-weekdays" aria-hidden="true">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(a=>'<span>'+a+'</span>').join('')+'</div><div class="cal-grid" aria-label="'+calMonths[m-1]+' '+y+'" role="group">'+days+'</div><div class="cal-legend"><span><i class="cal-mark"></i> Note</span>'+(state.admin?'<span><i class="cal-mark memo"></i> Memo</span>':'')+(calGoogleActive()?'<span><i class="cal-mark google"></i> Google</span>':'')+'</div>'+(state.admin&&(calGoogleMessage||calGoogleBusy.has(calMonthKey(calCursor)))?'<p class="cal-status">'+esc(calGoogleMessage||'Loading Google events…')+'</p>':'');
+ const update=(key,focus)=>{calCursor=key;calendarPage();if(focus)$(focus)?.focus({preventScroll:true})};
+ $('#cal-year').onclick=()=>calendarWheel('year');$('#cal-month').onclick=()=>calendarWheel('month');
+ $('#cal-today').onclick=()=>update(calToday(),'#cal-today');$('#cal-prev').onclick=()=>update(calShift(calCursor,-1),'#cal-prev');$('#cal-next').onclick=()=>update(calShift(calCursor,1),'#cal-next');
+ if($('#cal-google-settings'))$('#cal-google-settings').onclick=calGoogleSettings;
+ $('.cal-grid').onclick=e=>{const b=e.target.closest('button[data-cal-day]');if(!b)return;const [yy,mm,dd]=calParts(b.dataset.calDay);if(yy<calMin||yy>calMax)return;const key=calChoose(yy,mm,dd);update(key,'[data-cal-day="'+key+'"]');calendarDateDialog(key)};
+ $('.cal-grid').onkeydown=e=>{const b=e.target.closest('button[data-cal-day]');if(!b)return;const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};let key;if(e.key in steps){const [yy,mm,dd]=calParts(b.dataset.calDay);key=calISO(calUTC(yy,mm-1,dd+steps[e.key]))}else if(e.key==='Home')key=calChoose(y,m,1);else if(e.key==='End')key=calChoose(y,m,calUTC(y,m,0).getUTCDate());else if(e.key==='PageUp')key=calShift(calCursor,-1);else if(e.key==='PageDown')key=calShift(calCursor,1);else return;const [yy]=calParts(key);if(yy<calMin||yy>calMax)return;e.preventDefault();update(key,'[data-cal-day="'+key+'"]')};
+ if(load&&calGoogleActive())calGoogleLoad(calCursor);
+}
+window.addEventListener('storage',e=>{if(e.key===calMemoKey&&$('#sidebar-calendar'))calendarPage(false)});
+
 function calendarWheel(kind){
  const [y,m,d]=calParts(calCursor),isYear=kind==='year',values=isYear?Array.from({length:calMax-calMin+1},(_,i)=>i+calMin):calMonths;
  let selected=isYear?y-calMin:m-1;
@@ -1392,7 +1518,7 @@ route=function(){
  if(p==='write'){prefs.setItem('owner','1');merge();sessionNew=crypto.randomUUID();location.replace('#edit/'+sessionNew);return}
  merge()
  if(p==='index'){dialog.close();bar(p);indexPage();window.scrollTo(0,0);return}
- if(p==='calendar'){dialog.close();bar(p);calendarPage();window.scrollTo(0,0);return}
+ if(p==='calendar'){location.replace('#home');return}
  if(['home','subjects','archive',''].includes(p)){state.filter=branches().map.has(k)?k:'';if(state.filter)showPath(state.filter)}
  if(p==='edit'&&owner()){
   dialog.close();bar(p);window.scrollTo(0,0)
