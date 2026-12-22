@@ -193,6 +193,73 @@ dialog .visibility input[type=radio]{display:block;flex:0 0 auto;width:16px;heig
  :is(.metaForm,.tools,dialog) select option:is(:hover,:focus-visible,:active){background:var(--orange);color:var(--on-orange);outline:0}
  :is(.metaForm,.tools,dialog) select:focus:not(:focus-visible){outline:none}
 }
+
+/* Reading list */
+.shelf .feed-title{padding-bottom:13px}
+.shelf .feed-title .tool-icon{margin-right:-4px}
+.shelf-controls,.shelf-controls>div,.shelf-controls label,.shelf-storage,.location,.progress{display:flex;align-items:center}
+.shelf-controls{justify-content:space-between;gap:8px;margin:16px 0 3px;flex-wrap:wrap}
+.shelf-controls>div{gap:4px;margin-left:-9px}
+.shelf-tab{color:var(--muted);padding:6px 9px;border-radius:6px;font-size:.89rem}
+.shelf-tab[aria-pressed=true]{font-weight:650;color:var(--text)}
+.shelf-controls label{color:var(--muted);gap:7px;font-size:.87rem}
+.shelf-controls svg,.shelf-storage svg{width:17px;height:17px;flex:none}
+.shelf #shelf-query{width:150px;color:var(--text);background:transparent;padding:5px 0;border:0;border-radius:0}
+#shelf-query:focus{outline:0;box-shadow:0 1px var(--accent)}
+#shelf-query::placeholder{color:var(--muted)}
+.shelf-storage{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding:14px 0;gap:6px}
+.shelf-storage span{margin-right:auto}
+.shelf-storage button,.shelf-item button{color:var(--muted)}
+.shelf-item{padding:17px 0 23px}
+.shelf-item+.shelf-item{border-top:1px solid var(--line)}
+.shelf-item h3{font:600 clamp(1.35rem,2vw,1.65rem)/1.3 var(--serif);letter-spacing:-.02em}
+.shelf-meta,.byline,.location,.progress{color:var(--muted);font-size:.88rem}
+.shelf-item .byline{font-size:.96rem;margin:4px 0}
+.location{margin:13px 0 0;gap:14px;justify-content:space-between;flex-wrap:wrap;color:var(--text)}
+.progress{gap:9px;font-variant-numeric:tabular-nums;font-size:.82rem}
+.meter{display:block;width:100px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--muted)}
+.memo{margin-top:12px}
+.memo summary{display:inline-flex;padding:4px 8px;margin-left:-8px;font-size:.86rem;font-weight:500;color:var(--muted);gap:9px;list-style:none}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+.memo[open] summary:after{transform:translateY(1px) rotate(225deg)}
+.memo-body{white-space:pre-wrap;line-height:1.8;overflow:auto;border-left:2px solid var(--edge);padding:0 15px;margin-top:9px;font-size:.96rem}
+.memo-body .formula{white-space:normal}
+.shelf-form label{margin:10px 0;font-size:.84rem;color:var(--muted)}
+.shelf-form input,.shelf-form textarea{color:var(--text);font:400 .95rem/1.4 var(--sans)}
+.shelf-form textarea{height:82px;resize:vertical}
+.shelf-form .pick{display:flex;gap:4px;margin:13px 0}
+.shelf-form .pick label{position:relative;margin:0;flex:1}
+.shelf-form .pick input[type=radio]{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:block;padding:7px 0;text-align:center;font-size:.9rem;border-radius:7px}
+.pick input:checked+span{background:var(--soft);color:var(--text);font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}
+.pick label:hover span,.pick input:is(:active,:focus-visible)+span{background:var(--orange);color:var(--on-orange);box-shadow:none}
+.shelf-position{display:grid;grid-template-columns:1.7fr .85fr 1fr;gap:9px}
+.shelf-position label{min-width:0;margin:0}
+.shelf-form .end{margin-top:17px}
+.shelf-form .end .tool-icon{margin-right:auto}
+dialog:has(.shelf-form){max-height:92dvh;width:min(530px,94%);padding:23px 26px}
+@media(max-width:800px){
+ .shelf .side-title{display:none}
+ .shelf .side{margin-bottom:-8px}
+ .shelf .side .row{padding:7px 8px}
+ .top nav{justify-content:flex-start;gap:6px!important}
+}
+@media(max-width:480px){
+ .top nav{gap:1px!important;justify-content:space-between;margin-right:-7px}
+ .top nav a{padding-inline:6px;font-size:.86rem}
+ .shelf-controls{gap:4px}
+ .shelf-controls>div{gap:1px}
+ .shelf #shelf-query{width:110px}
+ .shelf-tab{padding:6px 7px}
+ .shelf-position{grid-template-columns:1fr 1fr}
+ .shelf-position label:first-child{grid-column:1/-1}
+ dialog:has(.shelf-form){padding:16px}
+ .shelf-form input,.shelf-form textarea{font-size:16px}
+ .shelf-form h2{font-size:1.2rem}
+}
+
 </style></head><body><header></header><main></main><footer></footer><dialog></dialog><aside id="toast" role="status"></aside><script id="payload" type="application/json">{"notes":[],"subjects":[],"macros":"","images":{}}</script><script>/* KaTeX, Copyright (c) 2013-2020 Khan Academy and other contributors. MIT License.
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
@@ -327,10 +394,169 @@ function themeButton(){
  const mark=state.dark?'<circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.85 1.85m11.1 11.1 1.85 1.85M4.6 19.4l1.85-1.85m11.1-11.1 1.85-1.85"/>':'<path d="M20.9 14.6A9.2 9.2 0 0 1 9.4 3.1a9.15 9.15 0 1 0 11.5 11.5Z"/>'
  return btn('theme','<svg data-symbol="'+(state.dark?'sun':'moon')+'" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+mark+'</svg>','','theme-switch',label)
 }
+
+// Personal reading list. This storage is deliberately separate from blog exports.
+const libraryKey='LeectureNote.reading.v1'
+const phases={later:'To read',active:'Reading',done:'Finished'},kinds={book:'Book',paper:'Paper'}
+let shelfFilter='',shelfKind='',shelfQuery='',shelfRaw=null,shelfRows=[]
+Object.assign(glyphs,{
+ exportList:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+ importList:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+ pencil:'<path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/>',
+ removeItem:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'
+})
+const shelfIcon=(key,label,act)=>'<button type="button" class="tool-icon" title="'+esc(label)+'" aria-label="'+esc(label)+'" data-shelf="'+act+'">'+glyph(key)+'</button>'
+function dayHere(){
+ const d=new Date()
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+function validateShelf(items){
+ const ids=new Set()
+ if(!Array.isArray(items)||!items.every(a=>{
+   if(!a||typeof a.id!=='string'||!/^[a-f0-9-]{36}$/i.test(a.id)||ids.has(a.id))return false
+   ids.add(a.id)
+   return ['title','author','kind','phase','section','memo','url','finished','updated'].every(k=>typeof a[k]==='string')&&a.title.trim()&&Object.hasOwn(phases,a.phase)&&Object.hasOwn(kinds,a.kind)&&
+    [a.page,a.total].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=9999999)&&(!a.total||a.page<=a.total)&&
+    (!a.url||(/^https?:\/\//i.test(a.url)&&URL.canParse(a.url)))&&(!a.finished||/^\d{4}-\d\d-\d\d$/.test(a.finished))&&Number.isFinite(Date.parse(a.updated))
+ }))throw Error('Check the reading list file or the fields you entered.')
+ return items
+}
+function readShelf(){
+ const raw=localStorage.getItem(libraryKey)
+ const entries=validateShelf(raw===null?[]:JSON.parse(raw))
+ shelfRaw=raw;shelfRows=entries
+}
+function writeShelf(next){
+ validateShelf(next)
+ if(localStorage.getItem(libraryKey)!==shelfRaw)throw Error('The list changed in another tab. Reload before saving.')
+ const raw=JSON.stringify(next)
+ try{localStorage.setItem(libraryKey,raw)}catch{throw Error('Could not save. Check your browser storage and free space.')}
+ shelfRows=next;shelfRaw=raw
+}
+function shelfMemo(text){
+ return text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/g).map((s,i)=>{
+   if(i%2===0)return esc(s)
+   const display=s.startsWith('$$'),tag=display?'div':'span',src=s.slice(display?2:1,display?-2:-1)
+   return '<'+tag+' class="formula" data-formula="'+esc(src)+'">'+esc(s)+'</'+tag+'>'
+ }).join('')
+}
+function shelfItem(a){
+ const pct=a.phase==='done'?100:a.total?Math.min(99,Math.floor(100*a.page/a.total)):null
+ const marker=[a.section,a.page?'p. '+a.page+(a.total?' / '+a.total:''):a.total?a.total+' pages':''].filter(Boolean).map(esc).join(' · ')
+ const title=a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+' ↗</a>':esc(a.title)
+ return `<article class="shelf-item">
+  <div class="flex"><div class="shelf-meta">${kinds[a.kind]} · ${phases[a.phase]}${a.phase==='done'&&a.finished?' · '+esc(a.finished):''}</div>${shelfIcon('pencil','Edit '+a.title,'edit-'+a.id)}</div>
+  <h3>${title}</h3>${a.author?'<p class="byline">'+esc(a.author)+'</p>':''}
+  ${marker||pct!==null?'<div class="location"><span>'+marker+'</span>'+(pct!==null?'<span class="progress"><span class="meter"><i style="width:'+pct+'%"></i></span>'+pct+'%</span>':'')+'</div>':''}
+  ${a.memo?'<details class="memo"><summary>Memo</summary><div class="memo-body">'+shelfMemo(a.memo)+'</div></details>':''}
+ </article>`
+}
+function showShelfRows(){
+ const q=shelfQuery.trim().toLowerCase().split(/\s+/)
+ const found=shelfRows.filter(a=>(!shelfKind||a.kind===shelfKind)&&(!shelfFilter||a.phase===shelfFilter)&&q.every(w=>[a.title,a.author,a.section,a.memo].join(' ').toLowerCase().includes(w)))
+ const rank={active:0,later:1,done:2}
+ found.sort((a,b)=>rank[a.phase]-rank[b.phase]||b.updated.localeCompare(a.updated))
+ const list=$('#shelf-results')
+ list.innerHTML=found.length?found.map(shelfItem).join(''):'<div class="empty"><p>'+(shelfRows.length?'No matching titles.':'No books or papers yet.')+'</p></div>'
+ list.querySelectorAll('.memo').forEach(d=>d.ontoggle=()=>{if(d.open&&!d.dataset.ready){typeset(d);d.dataset.ready='1'}})
+}
+function shelfPage(){
+ document.title='Reading · LeectureNote'
+ try{readShelf()}catch{main.innerHTML='<div class="wrap empty">Reading list unavailable. Check browser storage before reloading.</div>';return}
+ const phaseRow=(id,label)=>`<button type="button" class="row ${shelfFilter===id?'sel':''}" aria-pressed="${shelfFilter===id}" data-shelf="status-${id}">${label}<small>${shelfRows.filter(a=>!id||a.phase===id).length}</small></button>`
+ const typeBtn=(id,label)=>`<button type="button" class="shelf-tab" data-shelf="type-${id}" aria-pressed="${shelfKind===id}">${label}</button>`
+ main.innerHTML=`<div class="wrap layout shelf">
+  <aside class="side"><div class="side-title">Status</div>${phaseRow('','All items')}${phaseRow('active','Reading')}${phaseRow('later','To read')}${phaseRow('done','Finished')}</aside>
+  <section class="feed">
+   <div class="flex feed-title"><h2>Reading list</h2>${shelfIcon('plus','Add a book or paper','add')}</div>
+   <div class="shelf-controls"><div role="group" aria-label="Filter by type">${typeBtn('','All')}${typeBtn('book','Books')}${typeBtn('paper','Papers')}</div>
+    <label>${glyph('search')}<input type="search" id="shelf-query" placeholder="Search your list" aria-label="Search your reading list" value="${esc(shelfQuery)}"></label></div>
+   <div id="shelf-results"></div>
+   <div class="shelf-storage">${glyph('private')}<span>Private to this browser</span>${shelfIcon('exportList','Back up reading list','backup')}${shelfIcon('importList','Import reading list','import')}<input id="shelf-import" type="file" accept=".json,application/json" hidden></div>
+  </section></div>`
+ $('#shelf-query').oninput=e=>{shelfQuery=e.target.value;showShelfRows()}
+ $('#shelf-import').onchange=async e=>{
+   try{
+    const file=e.target.files[0];if(!file)return
+    const backup=JSON.parse(await file.text())
+    if(backup.format!=='LeectureNoteReading1')throw Error('Choose a reading list backup.')
+    const add=validateShelf(backup.items)
+    const map=new Map(shelfRows.map(a=>[a.id,a]))
+    for(const a of add){const old=map.get(a.id);if(!old||Date.parse(a.updated)>Date.parse(old.updated))map.set(a.id,a)}
+    if(!confirm('Merge '+add.length+' entries into this browser? For matching entries, the latest edit wins.'))return
+    writeShelf([...map.values()]);shelfQuery=shelfKind=shelfFilter='';shelfPage()
+   }catch(err){alert(err.message)}finally{e.target.value=''}
+ }
+ $('.shelf').onclick=e=>{
+  const b=e.target.closest('[data-shelf]');if(!b)return
+  const act=b.dataset.shelf
+  if(act==='add')return editShelf()
+  if(act.startsWith('edit-'))return editShelf(shelfRows.find(a=>a.id===act.slice(5)))
+  if(act.startsWith('status-')){shelfFilter=act.slice(7);shelfPage()}
+  if(act.startsWith('type-')){shelfKind=act.slice(5);shelfPage()}
+  if(act==='import')$('#shelf-import').click()
+  if(act==='backup'){
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'LeectureNoteReading1',items:shelfRows},null,2)],{type:'application/json'}))
+   a.download='LeectureNote-Reading-'+dayHere()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  }
+ }
+ showShelfRows()
+}
+function editShelf(old){
+ const a=old||{kind:shelfKind||'book',phase:shelfFilter||'later'}
+ const group=(name,dict)=>Object.entries(dict).map(([k,v])=>`<label><input type="radio" name="${name}" value="${k}" ${a[name]===k?'checked':''}><span>${v}</span></label>`).join('')
+ const field=(name,caption,opts='')=>`<label>${caption}<input name="${name}" ${opts} value="${esc(a[name]||'')}"></label>`
+ dialog.innerHTML=`<form class="shelf-form">
+ <div class="flex"><h2>${old?'Edit entry':'Add to reading list'}</h2>${actionIcon('close','close','Close')}</div>
+ <div class="pick" role="radiogroup" aria-label="Type">${group('kind',kinds)}</div>
+ ${field('title','Title','required autofocus maxlength="500"')}
+ ${field('author','Author(s)','maxlength="500"')}
+ <div class="pick" role="radiogroup" aria-label="Status">${group('phase',phases)}</div>
+ <div class="shelf-position">${field('section','Chapter or section','maxlength="200"')}${field('page','Page','type="number" min="0" max="9999999"')}${field('total','Total pages','type="number" min="1" max="9999999"')}</div>
+ <div id="shelf-date">${field('finished','Date finished','type="date" max="'+dayHere()+'"')}</div>
+ <label>Memo<textarea name="memo" rows="3" placeholder="Notes, questions, or $LaTeX$">${esc(a.memo)}</textarea></label>
+ ${field('url','Link (optional)','type="url" placeholder="https://" maxlength="3000"')}
+ <div class="actions end">${old?shelfIcon('removeItem','Delete entry','remove'):''}<button type="button" data-act="close" class="soft">Cancel</button><button type="submit" class="primary">Save</button></div></form>`
+ const f=dialog.querySelector('form'),c=f.elements
+ function updateDate(){
+   const done=c.phase.value==='done'
+   $('#shelf-date').hidden=!done;c.finished.disabled=!done
+   if(done&&!c.finished.value)c.finished.value=dayHere()
+ }
+ f.onchange=updateDate;updateDate()
+ c.section.oninput=()=>{if(c.section.value.trim()&&c.phase.value==='later'){c.phase.value='active';updateDate()}}
+ c.page.oninput=()=>{if(+c.page.value>0&&c.phase.value==='later'){c.phase.value='active';updateDate()}}
+ if(old)f.querySelector('[data-shelf=remove]').onclick=()=>{
+   if(!confirm('Delete “'+old.title+'” and its memo?'))return
+   try{writeShelf(shelfRows.filter(v=>v.id!==old.id));dialog.close();shelfPage()}catch(err){alert(err.message)}
+ }
+ f.onsubmit=e=>{
+   e.preventDefault()
+   const item=Object.fromEntries(new FormData(f))
+   item.title=item.title.trim()
+   if(!item.title){c.title.focus();return}
+   item.page=Number(item.page);item.total=Number(item.total)
+   if(item.total&&item.page>item.total){alert('Page exceeds total pages.');c.page.focus();return}
+
+   if(item.phase==='done'&&item.total)item.page=item.total
+   item.finished=item.finished||''
+   item.updated=new Date().toISOString();item.id=old?.id||crypto.randomUUID()
+   try{
+    writeShelf([item,...shelfRows.filter(v=>v.id!==item.id)])
+    if(shelfFilter&&shelfFilter!==item.phase)shelfFilter=item.phase
+    if(shelfKind&&shelfKind!==item.kind)shelfKind=item.kind
+    shelfQuery='';dialog.close();shelfPage()
+   }catch(err){alert(err.message)}
+ }
+ dialog.showModal()
+}
+
+
 function bar(page){
  document.documentElement.dataset.theme=state.dark?'night':'light'
  const link=(id,text)=>'<a href="#'+id+'" class="'+(id===page?'active':'')+'">'+text+'</a>'
- $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}</nav><div class="actions">${actionIcon('search','search','Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
+ $('header').innerHTML=`<div class="wrap top"><a class="brand" href="#home">LeectureNote</a><nav>${link('home','Home')}${link('subjects','Subjects')}${link('archive','Archive')}${link('reading','Reading')}</nav><div class="actions">${actionIcon('search','search',page==='reading'?'Search your list (Ctrl+K)':'Search notes (Ctrl+K)')}${themeButton()}${state.admin?btn('new','<span>New note</span>','pen','primary compose','New note'):''}</div></div>`
  $('footer').innerHTML='<div class="wrap foot"><span>© LeectureNote</span>'+(state.admin&&page==='read'?actionIcon('settings','gear','Settings'):'')+'</div>'
 }
 function matches(n,q){return q.trim().toLowerCase().split(/\s+/).every(t=>[n.title,n.summary,n.field,n.course,n.chapter,fieldName(n.field),n.body].join(' ').toLowerCase().includes(t))}
@@ -405,13 +631,14 @@ function read(n){
  typeset(main)
 }
 function search(){
+ if(location.hash==='#reading'&&$('#shelf-query')){$('#shelf-query').focus();return}
  dialog.innerHTML='<div class="flex"><input type="search" id="find" placeholder="Search titles, subjects and text" aria-label="Search notes">'+actionIcon('close','close','Close')+'</div><div id="hits"></div>'
  let inp=$('#find')
  inp.oninput=()=>{$('#hits').innerHTML=all().filter(n=>matches(n,inp.value)).map(n=>'<a href="#read/'+n.id+'"><b>'+esc(n.title||'Untitled')+'</b><small>'+esc(n.course||fieldName(n.field))+'</small></a>').join('')||'<p>No results found.</p>'}
  inp.oninput();dialog.showModal();inp.focus()
 }
 
-function route(){dialog.close();const [p,k]=(location.hash.slice(1)||'home').split('/');document.title='LeectureNote';bar(p);if(p==='read')read(byId(k));else home(['subjects','archive'].includes(p)?p:'home');window.scrollTo(0,0)}
+function route(){dialog.close();const [p,k]=(location.hash.slice(1)||'home').split('/');document.title='LeectureNote';bar(p);if(p==='reading')shelfPage();else if(p==='read')read(byId(k));else home(['subjects','archive'].includes(p)?p:'home');window.scrollTo(0,0)}
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button,a,[data-formula]')
  if(!t)return
